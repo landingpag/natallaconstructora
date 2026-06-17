@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Natalla Construcción | Solidez en Cada Obra</title>
+  <meta name="description" content="Constructora en Mérida, Yucatán con experiencia en obra residencial, comercial y obra pesada. Solidez, escala e innovación para proyectos de alto nivel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #ffb000;
+      --gold-soft: #ffd476;
+      --ink: #050505;
+      --coal: #111111;
+      --graphite: #202020;
+      --line: rgba(255, 255, 255, .18);
+      --paper: #f7f4ed;
+      --white: #ffffff;
+      --muted: #b9b9b9;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .22);
+      --radius: 8px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--white);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    .site-header {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      right: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(5, 5, 5, .76);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(var(--max), calc(100% - 32px));
+      min-height: 76px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 230px;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .45));
+    }
+
+    .brand-name {
+      display: grid;
+      line-height: 1.04;
+    }
+
+    .brand-name strong {
+      font-family: Sora, sans-serif;
+      font-size: 17px;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .brand-name span {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: rgba(255, 255, 255, .78);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 0 18px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 13px;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .btn-dark {
+      background: rgba(255, 255, 255, .08);
+      border-color: rgba(255, 255, 255, .22);
+      color: var(--white);
+    }
+
+    .btn-light {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .07);
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      margin: 4px auto;
+      background: currentColor;
+    }
+
+    .hero {
+      min-height: 94vh;
+      position: relative;
+      display: grid;
+      align-items: end;
+      padding: 128px 0 42px;
+      overflow: hidden;
+      background: #060606 url("natalla-hero.png") center / cover no-repeat;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, .68) 0%, rgba(0, 0, 0, .46) 38%, rgba(0, 0, 0, .08) 78%),
+        linear-gradient(0deg, rgba(0, 0, 0, .58) 0%, rgba(0, 0, 0, .04) 48%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+      background-size: 88px 88px;
+      mask-image: linear-gradient(90deg, #000, transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.01);
+      filter: brightness(1.18) saturate(1.06) contrast(1.04);
+      opacity: 1;
+      display: block;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 760px) minmax(280px, 360px);
+      align-items: end;
+      gap: 46px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--gold-soft);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 20px;
+      font-family: Sora, sans-serif;
+      font-size: clamp(48px, 7vw, 104px);
+      line-height: .92;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .hero-copy {
+      max-width: 640px;
+      margin-bottom: 30px;
+      color: rgba(255, 255, 255, .82);
+      font-size: clamp(17px, 2vw, 21px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(0, 0, 0, .38);
+      box-shadow: var(--shadow);
+    }
+
+    .stat {
+      min-height: 114px;
+      padding: 20px 18px;
+      border-right: 1px solid rgba(255, 255, 255, .16);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold);
+      font-family: Sora, sans-serif;
+      font-size: clamp(25px, 3vw, 38px);
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 10px;
+      color: rgba(255, 255, 255, .72);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .hero-panel {
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(9, 9, 9, .78);
+      padding: 28px;
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel h2 {
+      font-family: Sora, sans-serif;
+      font-size: 25px;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .hero-panel p {
+      color: rgba(255, 255, 255, .72);
+      margin-bottom: 22px;
+    }
+
+    .panel-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .panel-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: rgba(255, 255, 255, .82);
+      font-weight: 600;
+    }
+
+    .panel-list li::before {
+      content: "";
+      flex: 0 0 9px;
+      width: 9px;
+      height: 9px;
+      margin-top: 8px;
+      background: var(--gold);
+    }
+
+    section {
+      position: relative;
+    }
+
+    .section-dark {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .section-light {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 96px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(260px, 480px) minmax(280px, 1fr);
+      gap: 56px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .section-kicker {
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      font-family: Sora, sans-serif;
+      font-size: clamp(34px, 4.5vw, 64px);
+      line-height: .98;
+      margin-bottom: 0;
+      text-transform: uppercase;
+    }
+
+    .section-head p {
+      color: var(--graphite);
+      font-size: 18px;
+      margin-bottom: 0;
+    }
+
+    .section-dark .section-head p {
+      color: rgba(255, 255, 255, .68);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      min-height: 410px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      padding: 28px;
+      background: var(--coal);
+      border: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .78;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, .15), rgba(0, 0, 0, .92)),
+        var(--image);
+      background-size: cover;
+      background-position: center;
+      transition: transform .45s ease;
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255, 176, 0, .35);
+      pointer-events: none;
+    }
+
+    .service-card:hover::before {
+      transform: scale(1.05);
+    }
+
+    .service-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-number {
+      color: var(--gold);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .service-card h3 {
+      margin: 12px 0 12px;
+      color: var(--white);
+      font-family: Sora, sans-serif;
+      font-size: 29px;
+      line-height: 1;
+      text-transform: uppercase;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, .55);
+    }
+
+    .service-card p {
+      color: var(--white);
+      margin-bottom: 0;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, .55);
+    }
+
+    .image-residential {
+      --image:
+        linear-gradient(135deg, rgba(255, 176, 0, .2), transparent),
+        url("obra-residencial.jpg");
+    }
+
+    .image-commercial {
+      --image:
+        linear-gradient(135deg, rgba(255, 176, 0, .16), transparent),
+        url("obra-comercial.jpg");
+    }
+
+    .image-heavy {
+      --image:
+        linear-gradient(135deg, rgba(255, 176, 0, .18), transparent),
+        url("obra-pesada.jpg");
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .pillar {
+      border-top: 3px solid var(--gold);
+      background: var(--white);
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .08);
+    }
+
+    .pillar h3 {
+      margin-bottom: 12px;
+      font-family: Sora, sans-serif;
+      font-size: 26px;
+      text-transform: uppercase;
+    }
+
+    .pillar p {
+      margin-bottom: 0;
+      color: #4b4b4b;
+    }
+
+    .scale-band {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .22)),
+        url("natalla-hero.png") center / cover fixed;
+    }
+
+    .scale-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, .62), rgba(0, 0, 0, .2)),
+        linear-gradient(0deg, rgba(0, 0, 0, .48), rgba(0, 0, 0, .04));
+      pointer-events: none;
+    }
+
+    .solar-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(1.22) saturate(1.08) contrast(1.03);
+      opacity: 1;
+      display: block;
+      pointer-events: none;
+    }
+
+    .scale-band .wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    .scale-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .scale-content h2 {
+      font-family: Sora, sans-serif;
+      font-size: clamp(38px, 5vw, 70px);
+      line-height: .96;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .scale-content p {
+      color: rgba(255, 255, 255, .74);
+      font-size: 18px;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .proof {
+      min-height: 150px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .07);
+      padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    .proof strong {
+      display: block;
+      color: var(--gold);
+      font-family: Sora, sans-serif;
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .proof span {
+      display: block;
+      margin-top: 12px;
+      color: rgba(255, 255, 255, .78);
+      font-weight: 700;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid rgba(0, 0, 0, .16);
+      border-left: 1px solid rgba(0, 0, 0, .16);
+    }
+
+    .process-head {
+      align-items: start;
+      margin-bottom: 62px;
+    }
+
+    .process-head h2 {
+      max-width: 620px;
+    }
+
+    .process-head p {
+      max-width: 520px;
+      padding: 22px 0 0 28px;
+      border-left: 3px solid var(--gold);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .step {
+      min-height: 300px;
+      padding: 24px;
+      border-right: 1px solid rgba(0, 0, 0, .16);
+      border-bottom: 1px solid rgba(0, 0, 0, .16);
+      background: rgba(255, 255, 255, .42);
+    }
+
+    .step-num {
+      color: var(--gold);
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 700;
+    }
+
+    .step h3 {
+      margin: 54px 0 12px;
+      font-family: Sora, sans-serif;
+      font-size: 22px;
+      text-transform: uppercase;
+    }
+
+    .step p {
+      margin-bottom: 0;
+      color: #4b4b4b;
+      font-size: 15px;
+    }
+
+    .project-types {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .project-panel {
+      min-height: 510px;
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      background: #050505 url("natalla-hero.png") center / cover;
+      border: 1px solid rgba(255, 255, 255, .14);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .project-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, .02), rgba(0, 0, 0, .42)),
+        linear-gradient(90deg, rgba(0, 0, 0, .22), rgba(0, 0, 0, .02));
+      pointer-events: none;
+    }
+
+    .project-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(1.28) saturate(1.08) contrast(1.01);
+      opacity: 1;
+      display: block;
+      pointer-events: none;
+    }
+
+    .hero-video::-webkit-media-controls,
+    .solar-video::-webkit-media-controls,
+    .project-video::-webkit-media-controls {
+      display: none !important;
+    }
+
+    .project-panel > :not(.project-video) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .project-panel h2 {
+      max-width: 560px;
+      font-family: Sora, sans-serif;
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .project-panel p {
+      max-width: 560px;
+      color: rgba(255, 255, 255, .76);
+      margin-bottom: 0;
+    }
+
+    .type-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .type-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 24px;
+      background: #151515;
+      border: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .type-item h3 {
+      margin-bottom: 8px;
+      font-family: Sora, sans-serif;
+      font-size: 21px;
+      text-transform: uppercase;
+    }
+
+    .type-item p {
+      color: rgba(255, 255, 255, .72);
+      margin-bottom: 0;
+    }
+
+    .contact-section {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .86fr 1.14fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .contact-aside {
+      padding: 34px;
+      background: var(--ink);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 620px;
+    }
+
+    .contact-aside h2 {
+      font-family: Sora, sans-serif;
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .contact-aside p {
+      color: rgba(255, 255, 255, .72);
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+      color: rgba(255, 255, 255, .88);
+      font-weight: 700;
+    }
+
+    .contact-link span {
+      color: var(--gold);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .form-card {
+      padding: 34px;
+      background: var(--white);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .08);
+    }
+
+    form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      color: #2e2e2e;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #d8d2c4;
+      border-radius: 0;
+      background: #fbfaf7;
+      color: var(--ink);
+      padding: 15px 14px;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(255, 176, 0, .16);
+    }
+
+    .form-note {
+      color: #686868;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .footer {
+      background: #050505;
+      border-top: 1px solid rgba(255, 255, 255, .14);
+    }
+
+    .footer-inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      color: rgba(255, 255, 255, .62);
+      font-size: 13px;
+    }
+
+    .footer .brand-logo {
+      width: 66px;
+      height: 66px;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      z-index: 30;
+      right: 22px;
+      bottom: 22px;
+      min-height: 54px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 999px;
+      background: #25d366;
+      color: #06150b;
+      font-weight: 900;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, .28);
+    }
+
+    .whatsapp-float svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1040px) {
+      .nav-links {
+        position: fixed;
+        inset: 76px 0 auto 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 24px 24px;
+        background: rgba(5, 5, 5, .96);
+        border-bottom: 1px solid rgba(255, 255, 255, .14);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .12);
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .nav-actions .btn-dark {
+        display: none;
+      }
+
+      .hero-inner,
+      .section-head,
+      .scale-content,
+      .project-types,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav {
+        width: min(100% - 24px, var(--max));
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand-logo {
+        width: 46px;
+        height: 46px;
+      }
+
+      .brand-name span {
+        display: none;
+      }
+
+      .nav-actions .btn-gold {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 116px;
+      }
+
+      .hero-inner {
+        gap: 28px;
+      }
+
+      .stats-strip,
+      .service-grid,
+      .pillars,
+      .proof-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .16);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      .wrap {
+        padding: 72px 0;
+      }
+
+      .service-card {
+        min-height: 330px;
+      }
+
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        min-height: auto;
+      }
+
+      .step h3 {
+        margin-top: 32px;
+      }
+
+      .type-item {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-aside {
+        min-height: auto;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .whatsapp-float {
+        right: 14px;
+        bottom: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Natalla Construcción">
+        <img class="brand-logo" src="natalla-logo.png" alt="Grupo Constructor Natalla">
+        <span class="brand-name">
+          <strong>Natalla</strong>
+          <span>Construcción</span>
+        </span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#servicios">Servicios</a>
+        <a href="#pilares">Pilares</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#escala">Escala</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-dark" href="https://wa.me/529993049615" target="_blank" rel="noreferrer">WhatsApp</a>
+        <a class="btn btn-gold" href="#contacto">Cotizar proyecto</a>
+        <button class="mobile-toggle" type="button" aria-label="Abrir menú" aria-controls="navLinks" aria-expanded="false" id="menuToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" aria-hidden="true">
+        <source src="natalla-hero-video.mp4" type="video/mp4">
+      </video>
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Constructora en Mérida, Yucatán</p>
+          <h1>Solidez en Cada Obra</h1>
+          <p class="hero-copy">Construcción residencial, comercial y obra pesada para proyectos que exigen precisión técnica, presencia corporativa y ejecución confiable.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#contacto">Iniciar evaluación</a>
+            <a class="btn btn-light" href="#servicios">Ver líneas de obra</a>
+          </div>
+          <div class="stats-strip" aria-label="Datos destacados">
+            <div class="stat"><strong>30+</strong><span>Años de experiencia</span></div>
+            <div class="stat"><strong>150+</strong><span>Proyectos completados</span></div>
+            <div class="stat"><strong>11M+</strong><span>Inversión en obras</span></div>
+            <div class="stat"><strong>3</strong><span>Líneas de construcción</span></div>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Enfoque de Natalla Construcción">
+          <h2>Solidez, escala e innovación para obra mixta.</h2>
+          <p>Un equipo preparado para coordinar diseño, ingeniería, presupuesto, ejecución y entrega con una visión integral de proyecto.</p>
+          <ul class="panel-list">
+            <li>Obra residencial premium y complejos habitacionales.</li>
+            <li>Espacios comerciales, oficinas y retail funcional.</li>
+            <li>Infraestructura, vialidad y proyectos especializados.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-light" id="servicios">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">Líneas de construcción</p>
+            <h2>Obra mixta con criterio técnico y presencia premium.</h2>
+          </div>
+          <p>Natalla Construcción se presenta como una empresa capaz de moverse entre la escala residencial, la operación comercial y la exigencia de obra pesada sin perder control, claridad ni calidad de entrega.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card image-residential reveal">
+            <span class="service-number">01</span>
+            <h3>Obra residencial</h3>
+            <p>Apartamentos, casas y complejos residenciales de lujo con diseño arquitectónico premium y acabados de primera categoría.</p>
+          </article>
+          <article class="service-card image-commercial reveal">
+            <span class="service-number">02</span>
+            <h3>Obra comercial</h3>
+            <p>Centros comerciales, oficinas corporativas y espacios retail diseñados para operar con eficiencia y representar marcas con fuerza.</p>
+          </article>
+          <article class="service-card image-heavy reveal">
+            <span class="service-number">03</span>
+            <h3>Obra pesada</h3>
+            <p>Infraestructura estatal, vialidad y proyectos especializados con estándares técnicos rigurosos, coordinación y control documental.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-light" id="pilares">
+      <div class="wrap" style="padding-top: 0;">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">Pilares de marca</p>
+            <h2>Construir bien también es construir confianza.</h2>
+          </div>
+          <p>La marca se apoya en tres ideas sencillas y contundentes: rigor para ejecutar, capacidad para crecer y apertura para usar mejores métodos.</p>
+        </div>
+        <div class="pillars">
+          <article class="pillar reveal">
+            <h3>Solidez</h3>
+            <p>Tres décadas construyendo con rigor, precisión y garantía en cada etapa del proyecto.</p>
+          </article>
+          <article class="pillar reveal">
+            <h3>Escala</h3>
+            <p>Capacidad para pasar de infraestructura estatal a residencias de lujo con visión, control y equipo técnico.</p>
+          </article>
+          <article class="pillar reveal">
+            <h3>Innovación</h3>
+            <p>Métodos modernos, materiales de calidad y resultados excepcionales para una construcción más clara y eficiente.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scale-band section-dark" id="escala">
+      <video class="solar-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" aria-hidden="true">
+        <source src="solar-section-video.mov" type="video/quicktime">
+        <source src="solar-section-video.mov" type="video/mp4">
+      </video>
+      <div class="wrap">
+        <div class="scale-content">
+          <div class="reveal">
+            <p class="section-kicker">Energía solar</p>
+            <h2>Paneles solares integrados a proyectos de alto rendimiento.</h2>
+            <p>Natalla incorpora soluciones fotovoltaicas para residencias, comercios e infraestructura, ayudando a reducir consumo eléctrico, elevar eficiencia operativa y preparar cada obra para un futuro más sustentable.</p>
+            <a class="btn btn-gold" href="#contacto">Cotizar paneles solares</a>
+          </div>
+          <div class="proof-grid">
+            <div class="proof reveal"><strong>Ahorro</strong><span>Sistemas diseñados para disminuir el gasto eléctrico mensual.</span></div>
+            <div class="proof reveal"><strong>Diseño</strong><span>Evaluación de consumo, orientación, sombras y capacidad instalada.</span></div>
+            <div class="proof reveal"><strong>Instalación</strong><span>Montaje limpio, seguro y compatible con obra nueva o existente.</span></div>
+            <div class="proof reveal"><strong>Soporte</strong><span>Monitoreo, mantenimiento preventivo y respaldo post-instalación.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-light" id="proceso">
+      <div class="wrap">
+        <div class="section-head process-head reveal">
+          <div>
+            <p class="section-kicker">Proceso de trabajo</p>
+            <h2>Un método claro para obras de alta responsabilidad.</h2>
+          </div>
+          <p>El proceso traduce una idea en alcance, presupuesto, cronograma, construcción y respaldo posterior. Cada fase existe para que el cliente sepa qué sucede y por qué importa.</p>
+        </div>
+        <div class="process">
+          <article class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Evaluación</h3>
+            <p>Análisis técnico, normativo y financiero para detectar retos, oportunidades y viabilidad.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-num">02</span>
+            <h3>Diseño</h3>
+            <p>Arquitectura, ingeniería, cronograma y presupuesto con criterios realistas de ejecución.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-num">03</span>
+            <h3>Ejecución</h3>
+            <p>Construcción con inspección diaria, coordinación de frentes y control constante de calidad.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-num">04</span>
+            <h3>Entrega</h3>
+            <p>Inspección final, documentación completa y cierre ordenado para operación o habitabilidad.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-num">05</span>
+            <h3>Garantía</h3>
+            <p>Soporte post-entrega y garantía estructural para respaldar la inversión terminada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-dark">
+      <div class="wrap">
+        <div class="project-types">
+          <article class="project-panel reveal">
+            <video class="project-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" aria-hidden="true">
+              <source src="projects-section-video.mov" type="video/quicktime">
+              <source src="projects-section-video.mov" type="video/mp4">
+            </video>
+            <p class="section-kicker">Proyectos que toman forma</p>
+            <h2>Ingeniería y obra con una sola dirección.</h2>
+            <p>Una presentación pensada para clientes que buscan una empresa seria: inversionistas, desarrolladores, propietarios, marcas comerciales e instituciones.</p>
+          </article>
+          <div class="type-list">
+            <article class="type-item reveal">
+              <div>
+                <h3>Residencias de alto valor</h3>
+                <p>Casas, departamentos y conjuntos residenciales con acabados premium y planeación cuidada.</p>
+              </div>
+            </article>
+            <article class="type-item reveal">
+              <div>
+                <h3>Activos comerciales</h3>
+                <p>Espacios pensados para vender, operar, recibir clientes y sostener crecimiento.</p>
+              </div>
+            </article>
+            <article class="type-item reveal">
+              <div>
+                <h3>Infraestructura especializada</h3>
+                <p>Obra técnica con estándares, seguridad, coordinación documental y control de ejecución.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contacto">
+      <div class="wrap">
+        <div class="contact-grid">
+          <aside class="contact-aside reveal">
+            <div>
+              <p class="section-kicker">Contacto</p>
+              <h2>Cuéntanos qué necesitas construir.</h2>
+              <p>Comparte el tipo de proyecto, ubicación, etapa actual y objetivo de inversión. Natalla puede ayudarte a evaluar alcance, viabilidad y ruta de ejecución.</p>
+            </div>
+            <div class="contact-links">
+              <a class="contact-link" href="https://wa.me/529993049615" target="_blank" rel="noreferrer"><span>WhatsApp</span> +52 999 304 9615</a>
+              <a class="contact-link" href="mailto:gcnatalla.marketing@gmail.com"><span>Email</span> gcnatalla.marketing@gmail.com</a>
+              <div class="contact-link"><span>Ubicación</span> Mérida, Yucatán</div>
+            </div>
+          </aside>
+          <div class="form-card reveal">
+            <form action="https://formspree.io/f/xojzkdaj" method="POST">
+              <div class="form-row">
+                <label>Nombre
+                  <input type="text" name="nombre" autocomplete="name" required>
+                </label>
+                <label>Email
+                  <input type="email" name="email" autocomplete="email" required>
+                </label>
+              </div>
+              <div class="form-row">
+                <label>Teléfono / WhatsApp
+                  <input type="tel" name="telefono" autocomplete="tel" required>
+                </label>
+                <label>Tipo de proyecto
+                  <select name="tipo_de_proyecto" required>
+                    <option value="">Seleccionar</option>
+                    <option>Obra residencial</option>
+                    <option>Obra comercial</option>
+                    <option>Obra pesada</option>
+                    <option>Remodelación / ampliación</option>
+                    <option>Evaluación inicial</option>
+                  </select>
+                </label>
+              </div>
+              <label>Descripción de la idea
+                <textarea name="descripcion" placeholder="Cuéntanos ubicación, etapa actual, metros aproximados, presupuesto estimado o fecha objetivo." required></textarea>
+              </label>
+              <input type="hidden" name="_subject" value="Nuevo contacto desde Natalla Construcción">
+              <button class="btn btn-gold" type="submit">Enviar solicitud</button>
+              <p class="form-note">El formulario está preparado para Formspree. Reemplaza el identificador del endpoint en el atributo <strong>action</strong> cuando tengas la cuenta final.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="brand">
+        <img class="brand-logo" src="natalla-logo.png" alt="Grupo Constructor Natalla">
+        <span class="brand-name">
+          <strong>Natalla</strong>
+          <span>Construcción</span>
+        </span>
+      </div>
+      <div>Solidez en Cada Obra · Mérida, Yucatán</div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/529993049615" target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M20.5 11.8a8.4 8.4 0 0 1-12.4 7.4L4 20.3l1.1-4A8.3 8.3 0 1 1 20.5 11.8Z" fill="currentColor"/>
+      <path d="M9.3 7.7c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1 0 1.3.9 2.5 1 2.7.1.1 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.6.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.2-.2-.5-.4l-1.8-.9c-.2-.1-.5-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1-.3-.1-1.1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.3 0-.4.1-.6l.4-.4c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2Z" fill="#fff"/>
+    </svg>
+    WhatsApp
+  </a>
+
+  <script>
+    const toggle = document.querySelector("#menuToggle");
+    const navLinks = document.querySelector("#navLinks");
+
+    toggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+
+    const backgroundVideos = document.querySelectorAll(".hero-video, .solar-video, .project-video");
+
+    const playBackgroundVideos = () => {
+      backgroundVideos.forEach((video) => {
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+        video.removeAttribute("controls");
+
+        const playAttempt = video.play();
+        if (playAttempt && typeof playAttempt.catch === "function") {
+          playAttempt.catch(() => {});
+        }
+      });
+    };
+
+    playBackgroundVideos();
+    window.addEventListener("load", playBackgroundVideos);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) playBackgroundVideos();
+    });
+    document.addEventListener("touchstart", playBackgroundVideos, { once: true, passive: true });
+  </script>
+</body>
+</html>
